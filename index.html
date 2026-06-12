@@ -7,631 +7,617 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --teal:   #00B5B8;
-  --teal2:  #007F82;
-  --teal3:  #004F51;
-  --nero:   #0A0F0F;
-  --bianco: #FFFFFF;
-  --crema:  #F6FDFD;
-  --grigio: #607070;
-  --light:  #EAF8F8;
-  --border: #C5E9E9;
-  --gold:   #C8A84B;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body:    'DM Sans', system-ui, sans-serif;
-  --font-mono:    'DM Mono', monospace;
+  --teal:#00B5B8;--teal2:#007F82;--teal3:#004F51;
+  --nero:#0A0F0F;--bianco:#FFFFFF;--crema:#F6FDFD;
+  --grigio:#607070;--light:#EAF8F8;--border:#C5E9E9;
+  --red:#E53E3E;--orange:#DD6B20;
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fb:'DM Sans',system-ui,sans-serif;
+  --fm:'DM Mono',monospace;
 }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bianco);color:var(--nero);overflow-x:hidden}
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: var(--font-body); background: var(--bianco); color: var(--nero); overflow-x: hidden; }
+.label{font-family:var(--fm);font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:10px}
 
-/* ── UTILITY ── */
-.label {
-  font-family: var(--font-mono); font-size: 10px; font-weight: 500;
-  letter-spacing: 3px; text-transform: uppercase; color: var(--teal);
-  display: block; margin-bottom: 10px;
-}
-.serif { font-family: var(--font-display); }
+/* COVER */
+.cover{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.cover-left{background:var(--nero);padding:72px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.cover-right{background:var(--teal);padding:72px 56px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.cover-right::before{content:'';position:absolute;top:0;left:-60px;bottom:0;width:120px;background:var(--teal2);clip-path:polygon(60px 0,100% 0,100% 100%,0 100%)}
+.cover-logo{font-family:var(--fm);font-size:11px;letter-spacing:3px;color:var(--teal);text-transform:uppercase}
+.cover-logo span{color:rgba(255,255,255,0.3)}
+.cover-eyebrow{font-family:var(--fm);font-size:9px;letter-spacing:4px;color:rgba(255,255,255,0.35);text-transform:uppercase;margin-bottom:20px}
+.cover-title{font-family:var(--fd);font-size:clamp(52px,7vw,96px);font-weight:300;line-height:.92;color:var(--bianco);letter-spacing:-2px}
+.cover-title em{color:var(--teal);font-style:italic}
+.cover-sub{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;max-width:360px;margin-top:24px}
+.cover-stats{display:flex;flex-direction:column;gap:28px;margin-top:56px}
+.cover-stat-n{font-family:var(--fd);font-size:38px;font-weight:300;color:var(--teal);line-height:1}
+.cover-stat-l{font-size:10px;color:rgba(255,255,255,0.4);font-family:var(--fm);letter-spacing:1px;margin-top:3px}
+.cover-line{width:48px;height:1px;background:rgba(255,255,255,0.1);margin:0 0 28px}
+.cover-right-top{position:relative;z-index:1}
+.cover-toc{list-style:none;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.cover-toc li{font-size:13px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:12px}
+.cover-toc li span.n{font-family:var(--fm);font-size:9px;color:rgba(255,255,255,0.35);width:18px}
+.cover-bottom{position:relative;z-index:1}
+.cover-bottom a{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:rgba(255,255,255,0.5);text-decoration:none;text-transform:uppercase}
 
-/* ── COVER ── */
-.cover {
-  min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
-  position: relative; overflow: hidden;
-}
-.cover-left {
-  background: var(--nero); padding: 72px 56px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  position: relative; z-index: 2;
-}
-.cover-right {
-  background: var(--teal); padding: 72px 56px;
-  display: flex; flex-direction: column; justify-content: space-between;
-  position: relative;
-}
-.cover-right::before {
-  content: ''; position: absolute; top: 0; left: -60px; bottom: 0; width: 120px;
-  background: var(--teal2); clip-path: polygon(60px 0,100% 0,100% 100%,0 100%);
-}
-.cover-logo {
-  font-family: var(--font-mono); font-size: 11px; letter-spacing: 3px;
-  color: var(--teal); text-transform: uppercase;
-}
-.cover-logo span { color: rgba(255,255,255,0.3); }
-.cover-eyebrow {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 4px;
-  color: rgba(255,255,255,0.35); text-transform: uppercase; margin-bottom: 20px;
-}
-.cover-title {
-  font-family: var(--font-display); font-size: clamp(52px,7vw,96px);
-  font-weight: 300; line-height: 0.92; color: var(--bianco);
-  letter-spacing: -2px;
-}
-.cover-title em { color: var(--teal); font-style: italic; }
-.cover-sub {
-  font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7;
-  max-width: 360px; margin-top: 24px;
-}
-.cover-stats {
-  display: flex; flex-direction: column; gap: 28px; margin-top: 56px;
-}
-.cover-stat-n {
-  font-family: var(--font-display); font-size: 38px; font-weight: 300;
-  color: var(--teal); line-height: 1;
-}
-.cover-stat-l {
-  font-size: 10px; color: rgba(255,255,255,0.4);
-  font-family: var(--font-mono); letter-spacing: 1px; margin-top: 3px;
-}
-.cover-line {
-  width: 48px; height: 1px; background: rgba(255,255,255,0.1);
-  margin: 0 0 28px;
-}
-.cover-right-top { position: relative; z-index: 1; }
-.cover-toc { list-style: none; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
-.cover-toc li {
-  font-size: 13px; color: rgba(255,255,255,0.75);
-  display: flex; align-items: center; gap: 12px;
-}
-.cover-toc li span.n {
-  font-family: var(--font-mono); font-size: 9px;
-  color: rgba(255,255,255,0.35); width: 18px;
-}
-.cover-bottom { position: relative; z-index: 1; }
-.cover-bottom a {
-  font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px;
-  color: rgba(255,255,255,0.5); text-decoration: none; text-transform: uppercase;
-}
+/* SECTIONS */
+.section{padding:96px 10%;max-width:1100px;margin:0 auto}
+.section.dark{background:var(--nero);max-width:100%;padding:96px 10%}
+.section.dark .label{color:var(--teal)}
+.section.dark p,.section.dark li{color:rgba(255,255,255,0.65)}
+.section.light-bg{background:var(--crema);max-width:100%;padding:96px 10%}
+.section.light-bg>.*{max-width:1100px;margin-left:auto;margin-right:auto}
+.section-inner{max-width:1100px;margin:0 auto}
 
-/* ── SECTIONS ── */
-.section { padding: 96px 10%; max-width: 1100px; margin: 0 auto; }
-.section.dark { background: var(--nero); max-width: 100%; padding: 96px 10%; }
-.section.dark .label { color: var(--teal); }
-.section.dark p, .section.dark li { color: rgba(255,255,255,0.65); }
-.section.teal-bg { background: var(--teal3); max-width: 100%; padding: 96px 10%; }
-.section.teal-bg .label { color: rgba(255,255,255,0.5); }
-.section.teal-bg h2 { color: var(--bianco); }
-.section.light-bg { background: var(--crema); max-width: 100%; padding: 96px 10%; }
-.section.light-bg > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+h2.display{font-family:var(--fd);font-size:clamp(36px,5vw,64px);font-weight:300;line-height:1.1;letter-spacing:-1px;margin-bottom:28px;color:var(--nero)}
+h2.display em{color:var(--teal);font-style:italic}
+h3{font-family:var(--fd);font-size:22px;font-weight:600;color:var(--nero);margin-bottom:10px}
+p.lead{font-size:16px;line-height:1.75;color:var(--grigio);max-width:680px;margin-bottom:48px}
+p.body-text{font-size:14px;line-height:1.75;color:var(--grigio);margin-bottom:12px}
 
-.section-inner { max-width: 1100px; margin: 0 auto; }
+/* LETTER */
+.letter-page{background:var(--bianco);padding:96px 10%;border-bottom:1px solid var(--border)}
+.letter-inner{max-width:720px;margin:0 auto}
+.letter-inner .greeting{font-family:var(--fd);font-size:28px;font-weight:300;margin-bottom:28px}
+.letter-inner p{font-size:15px;line-height:1.85;color:#444;margin-bottom:18px}
+.letter-inner .sign{font-family:var(--fd);font-size:20px;font-style:italic;color:var(--teal);margin-top:32px}
 
-h2.display {
-  font-family: var(--font-display); font-size: clamp(36px,5vw,64px);
-  font-weight: 300; line-height: 1.1; letter-spacing: -1px;
-  margin-bottom: 28px; color: var(--nero);
-}
-h2.display em { color: var(--teal); font-style: italic; }
-h3 {
-  font-family: var(--font-display); font-size: 22px; font-weight: 600;
-  color: var(--nero); margin-bottom: 10px;
-}
-p.lead { font-size: 16px; line-height: 1.75; color: var(--grigio); max-width: 680px; margin-bottom: 48px; }
-p.body-text { font-size: 14px; line-height: 1.75; color: var(--grigio); margin-bottom: 12px; }
+.divider{width:100%;height:1px;background:var(--border);margin:0}
 
-/* ── LETTER PAGE ── */
-.letter-page {
-  background: var(--bianco); padding: 96px 10%;
-  border-bottom: 1px solid var(--border);
-}
-.letter-inner { max-width: 720px; margin: 0 auto; }
-.letter-inner .greeting { font-family: var(--font-display); font-size: 28px; font-weight: 300; margin-bottom: 28px; }
-.letter-inner p { font-size: 15px; line-height: 1.85; color: #444; margin-bottom: 18px; }
-.letter-inner .sign { font-family: var(--font-display); font-size: 20px; font-style: italic; color: var(--teal); margin-top: 32px; }
+/* CRIT TABLE */
+.crit-table{width:100%;border-collapse:collapse;margin-top:32px}
+.crit-table td{padding:18px 20px;vertical-align:top;font-size:14px;line-height:1.65;border-bottom:1px solid var(--border)}
+.crit-table tr:last-child td{border-bottom:none}
+.crit-table td:first-child{width:28%;background:var(--light);font-weight:600;color:var(--teal2);border-right:2px solid var(--teal);font-size:13px}
+.crit-table td:last-child{color:#555}
 
-/* ── DIVIDER ── */
-.divider {
-  width: 100%; height: 1px; background: var(--border); margin: 0;
-}
-.divider.dark-div { background: rgba(255,255,255,0.07); }
+/* VINCOLI */
+.vincoli{margin-top:32px;display:flex;flex-direction:column}
+.vincolo{display:grid;grid-template-columns:22% 78%;border:1px solid var(--border);border-bottom:none;background:var(--crema)}
+.vincolo:first-child{border-radius:8px 8px 0 0}
+.vincolo:last-child{border-bottom:1px solid var(--border);border-radius:0 0 8px 8px}
+.vincolo-key{padding:18px;font-weight:600;font-size:12px;color:var(--teal2);border-right:2px solid var(--teal);letter-spacing:.5px}
+.vincolo-val{padding:18px;font-size:14px;color:#555;line-height:1.65}
 
-/* ── CRITICITA TABLE ── */
-.crit-table { width: 100%; border-collapse: collapse; margin-top: 32px; }
-.crit-table td { padding: 18px 20px; vertical-align: top; font-size: 14px; line-height: 1.65; border-bottom: 1px solid var(--border); }
-.crit-table tr:last-child td { border-bottom: none; }
-.crit-table td:first-child {
-  width: 28%; background: var(--light); font-weight: 600; color: var(--teal2);
-  border-right: 2px solid var(--teal); font-size: 13px;
-}
-.crit-table td:last-child { color: #555; }
+/* PILLARS */
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.pillar{background:var(--crema);border:1px solid var(--border);border-radius:12px;padding:32px 28px;transition:box-shadow .2s}
+.pillar:hover{box-shadow:0 8px 32px rgba(0,181,184,.1)}
+.pillar-icon{font-size:28px;margin-bottom:14px;display:block}
+.pillar h3{font-size:18px;color:var(--teal2);margin-bottom:8px}
+.pillar p{font-size:13px;color:#666;line-height:1.7}
 
-/* ── VINCOLI ── */
-.vincoli { margin-top: 32px; display: flex; flex-direction: column; gap: 0; }
-.vincolo {
-  display: grid; grid-template-columns: 22% 78%;
-  border: 1px solid var(--border); border-bottom: none;
-  background: var(--crema);
-}
-.vincolo:first-child { border-radius: 8px 8px 0 0; }
-.vincolo:last-child { border-bottom: 1px solid var(--border); border-radius: 0 0 8px 8px; }
-.vincolo-key { padding: 18px; font-weight: 600; font-size: 12px; color: var(--teal2); border-right: 2px solid var(--teal); letter-spacing: 0.5px; }
-.vincolo-val { padding: 18px; font-size: 14px; color: #555; line-height: 1.65; }
+/* PRICE BANNER */
+.price-banner{background:var(--nero);border-radius:12px;padding:32px 36px;display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.price-banner .label{color:rgba(255,255,255,0.4);margin:0 0 4px}
+.price-banner .price{font-family:var(--fd);font-size:42px;font-weight:300;color:var(--teal);letter-spacing:-1px;line-height:1}
+.price-banner .price-period{font-size:14px;color:rgba(255,255,255,0.5);margin-left:4px}
+.price-banner .price-note{font-size:12px;color:rgba(255,255,255,0.35);margin-top:6px}
 
-/* ── PILLARS ── */
-.pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
-.pillar {
-  background: var(--crema); border: 1px solid var(--border); border-radius: 12px;
-  padding: 32px 28px; transition: box-shadow .2s;
-}
-.pillar:hover { box-shadow: 0 8px 32px rgba(0,181,184,0.1); }
-.pillar-icon { font-size: 28px; margin-bottom: 14px; display: block; }
-.pillar h3 { font-size: 18px; color: var(--teal2); margin-bottom: 8px; }
-.pillar p { font-size: 13px; color: #666; line-height: 1.7; }
+/* GDR TABLE */
+.gdr-table{width:100%;border-collapse:collapse;margin-top:24px;font-size:13px}
+.gdr-table th{background:var(--teal);color:var(--bianco);padding:12px 16px;text-align:left;font-weight:600;font-size:11px;letter-spacing:.5px}
+.gdr-table th:first-child{border-radius:8px 0 0 0}
+.gdr-table th:last-child{border-radius:0 8px 0 0;text-align:center}
+.gdr-table td{padding:12px 16px;border-bottom:1px solid var(--border);color:#555}
+.gdr-table td:last-child{text-align:center;font-weight:600;color:var(--teal2)}
+.gdr-table tr:nth-child(even) td{background:var(--crema)}
+.gdr-table tr:last-child td{border-bottom:none}
 
-/* ── PRICE BANNER ── */
-.price-banner {
-  background: var(--nero); border-radius: 12px; padding: 32px 36px;
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 40px; flex-wrap: wrap; gap: 16px;
-}
-.price-banner .label { color: rgba(255,255,255,0.4); margin: 0 0 4px; }
-.price-banner .price {
-  font-family: var(--font-display); font-size: 42px; font-weight: 300;
-  color: var(--teal); letter-spacing: -1px; line-height: 1;
-}
-.price-banner .price-period { font-size: 14px; color: rgba(255,255,255,0.5); margin-left: 4px; }
-.price-banner .price-note { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 6px; }
+/* TWO COL CHECK */
+.two-col-check{display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;margin-top:20px}
+.check-item{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#555;line-height:1.6}
+.check-item::before{content:"✓";color:var(--teal);font-weight:700;flex-shrink:0;margin-top:1px}
 
-/* ── GDR TABLE ── */
-.gdr-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 13px; }
-.gdr-table th {
-  background: var(--teal); color: var(--bianco); padding: 12px 16px;
-  text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 0.5px;
-}
-.gdr-table th:first-child { border-radius: 8px 0 0 0; }
-.gdr-table th:last-child { border-radius: 0 8px 0 0; text-align: center; }
-.gdr-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: #555; }
-.gdr-table td:last-child { text-align: center; font-weight: 600; color: var(--teal2); }
-.gdr-table tr:nth-child(even) td { background: var(--crema); }
-.gdr-table tr:last-child td { border-bottom: none; }
-.gdr-table tr:last-child td:first-child { border-radius: 0 0 0 8px; }
-.gdr-table tr:last-child td:last-child { border-radius: 0 0 8px 0; }
+/* ══════════════════════════════════════
+   PRIMA/DOPO SLIDE — nuova sezione
+══════════════════════════════════════ */
+.comparison-section{background:var(--nero);padding:96px 10%}
+.comparison-section .section-inner{max-width:1100px;margin:0 auto}
+.comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
 
-/* ── TWO-COL CHECKLIST ── */
-.two-col-check { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 32px; margin-top: 20px; }
-.check-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #555; line-height: 1.6; }
-.check-item::before { content: "✓"; color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+/* BEFORE card */
+.before-card{background:#0F1A1A;border:1px solid rgba(229,62,62,0.3);border-top:3px solid var(--red);border-radius:12px;overflow:hidden}
+.before-card .card-header{background:rgba(229,62,62,0.08);padding:20px 24px;display:flex;align-items:center;gap:12px}
+.before-card .card-tag{font-family:var(--fm);font-size:9px;letter-spacing:3px;color:var(--red);background:rgba(229,62,62,0.12);padding:4px 10px;border-radius:20px;text-transform:uppercase}
+.before-card .card-title{font-size:16px;font-weight:600;color:rgba(255,255,255,0.9)}
+.before-card .card-body{padding:24px}
 
-/* ── ROI TABLE ── */
-.roi-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 32px; }
-.roi-table th {
-  padding: 14px 18px; text-align: center; font-size: 11px; font-weight: 600;
-  letter-spacing: 0.5px; color: var(--bianco);
-}
-.roi-table th:nth-child(1) { background: #1A2A2A; text-align: left; border-radius: 8px 0 0 0; }
-.roi-table th:nth-child(2) { background: var(--teal3); }
-.roi-table th:nth-child(3) { background: var(--teal2); }
-.roi-table th:nth-child(4) { background: var(--teal); border-radius: 0 8px 0 0; }
-.roi-table td { padding: 12px 18px; border-bottom: 1px solid var(--border); color: #555; }
-.roi-table td:first-child { font-weight: 500; color: var(--nero); }
-.roi-table td:not(:first-child) { text-align: center; }
-.roi-table tr:nth-child(even) td { background: var(--crema); }
-.roi-table .total-row td { 
-  background: var(--light) !important; font-weight: 700; font-size: 14px;
-  padding: 18px; border-top: 2px solid var(--teal);
-}
-.roi-table .total-row td:not(:first-child) {
-  color: var(--teal2); font-family: var(--font-display); font-size: 20px;
-}
+/* mock ad before */
+.mock-ad{border-radius:10px;overflow:hidden;margin-bottom:20px;border:1px solid rgba(255,255,255,0.07)}
+.mock-ad-visual{height:140px;background:linear-gradient(135deg,#1a2a2a 0%,#2a3a3a 100%);display:flex;align-items:center;justify-content:center;position:relative}
+.mock-ad-placeholder{font-size:32px;opacity:.3}
+.mock-ad-overlay{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.6);padding:10px 14px}
+.mock-ad-overlay p{font-size:11px;color:rgba(255,255,255,0.6);line-height:1.4}
+.mock-ad-bar{background:#1A2A2A;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.mock-ad-bar span{font-size:10px;color:rgba(255,255,255,0.35)}
+.mock-ad-cta{font-size:10px;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);padding:4px 12px;border-radius:4px}
 
-/* ── GARANZIA CARDS ── */
-.gar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
-.gar-card {
-  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 12px; padding: 28px; border-top: 2px solid var(--teal);
-}
-.gar-card h3 { color: var(--bianco) !important; font-size: 16px; margin-bottom: 10px; }
-.gar-card p { font-size: 13px; color: rgba(255,255,255,0.55) !important; line-height: 1.7; }
-.gar-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+/* problem items */
+.problem-list{display:flex;flex-direction:column;gap:10px}
+.problem-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:rgba(229,62,62,0.05);border-radius:8px;border-left:2px solid rgba(229,62,62,0.4)}
+.problem-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.problem-text{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5}
+.problem-text strong{color:rgba(229,62,62,0.8);display:block;font-size:11px;margin-bottom:2px}
 
-/* ── TEAM ── */
-.team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 32px; }
-.team-card {
-  background: var(--bianco); border: 1px solid var(--border); border-radius: 10px;
-  padding: 20px; border-left: 3px solid var(--teal);
-}
-.team-card .role { font-size: 12px; font-weight: 600; color: var(--teal2); margin-bottom: 6px; letter-spacing: 0.5px; }
-.team-card .desc { font-size: 12px; color: #666; line-height: 1.6; }
+/* AFTER card */
+.after-card{background:#061414;border:1px solid rgba(0,181,184,0.3);border-top:3px solid var(--teal);border-radius:12px;overflow:hidden}
+.after-card .card-header{background:rgba(0,181,184,0.05);padding:20px 24px;display:flex;align-items:center;gap:12px}
+.after-card .card-tag{font-family:var(--fm);font-size:9px;letter-spacing:3px;color:var(--teal);background:rgba(0,181,184,0.1);padding:4px 10px;border-radius:20px;text-transform:uppercase}
+.after-card .card-title{font-size:16px;font-weight:600;color:rgba(255,255,255,0.9)}
+.after-card .card-body{padding:24px}
 
-/* ── EXTRA TABLE ── */
-.extra-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 24px; }
-.extra-table th { background: var(--teal); color: var(--bianco); padding: 12px 16px; text-align: left; font-size: 11px; letter-spacing: 0.5px; font-weight: 600; }
-.extra-table th:first-child { border-radius: 8px 0 0 0; }
-.extra-table th:last-child { border-radius: 0 8px 0 0; }
-.extra-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: #555; }
-.extra-table tr:nth-child(even) td { background: var(--crema); }
+/* mock ad after */
+.mock-ad-after .mock-ad-visual{background:linear-gradient(135deg,#003333 0%,#005555 100%)}
+.mock-ad-after .mock-ad-visual .mock-avatar{width:56px;height:56px;border-radius:50%;background:var(--teal2);display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid var(--teal)}
+.mock-ad-after .mock-ad-visual .hook-text{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,50,50,.9));padding:14px}
+.mock-ad-after .mock-ad-visual .hook-text p{font-size:12px;color:rgba(255,255,255,0.9);font-weight:600;line-height:1.4}
+.mock-ad-after .mock-ad-bar{background:#0A2020}
+.mock-ad-after .mock-ad-cta{background:var(--teal);color:var(--bianco);font-weight:600}
 
-/* ── CTA FINALE ── */
-.cta-final {
-  background: var(--teal); padding: 96px 10%; text-align: center;
-}
-.cta-final .label { color: rgba(255,255,255,0.5); display: block; text-align: center; }
-.cta-final h2 { font-family: var(--font-display); font-size: clamp(36px,5vw,72px); font-weight: 300; color: var(--bianco); letter-spacing: -1px; margin: 12px 0 24px; }
-.cta-final p { font-size: 16px; color: rgba(255,255,255,0.75); max-width: 560px; margin: 0 auto 40px; line-height: 1.75; }
-.cta-pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
-.cta-pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: var(--bianco); padding: 8px 18px; border-radius: 30px; font-size: 12px; font-weight: 500; }
-.cta-links { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
-.cta-links a { font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; color: rgba(255,255,255,0.6); text-decoration: none; text-transform: uppercase; }
-.cta-links a:hover { color: var(--bianco); }
+/* pro items */
+.pro-list{display:flex;flex-direction:column;gap:10px}
+.pro-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:rgba(0,181,184,0.04);border-radius:8px;border-left:2px solid rgba(0,181,184,0.4)}
+.pro-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.pro-text{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5}
+.pro-text strong{color:rgba(0,181,184,0.9);display:block;font-size:11px;margin-bottom:2px}
 
-/* ── PAGE BREAKS (per stampa) ── */
-@media print {
-  .cover, .letter-page, .section, .cta-final { page-break-inside: avoid; }
-  .price-banner, .gdr-table, .roi-table { page-break-inside: avoid; }
-}
+/* VS divider */
+.vs-divider{display:flex;align-items:center;justify-content:center;position:relative}
+.vs-divider::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,0.06)}
+.vs-badge{background:var(--nero);border:1px solid rgba(255,255,255,0.1);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:9px;color:rgba(255,255,255,0.3);z-index:1;position:absolute;top:50%;transform:translateY(-50%)}
 
-/* ── SCROLL REVEAL ── */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
-.reveal.on { opacity: 1; transform: none; }
+/* ROI COMPARISON BAR */
+.roi-bar-section{margin-top:48px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:28px}
+.roi-bar-section h4{font-family:var(--fm);font-size:10px;letter-spacing:2px;color:rgba(255,255,255,0.3);margin-bottom:20px}
+.roi-bar-item{margin-bottom:16px}
+.roi-bar-label{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:6px}
+.roi-bar-label span:last-child{color:var(--teal);font-weight:600}
+.roi-bar-track{height:8px;background:rgba(255,255,255,0.05);border-radius:4px;overflow:hidden}
+.roi-bar-fill{height:100%;border-radius:4px;transition:width 1.5s cubic-bezier(.16,1,.3,1)}
+.roi-bar-fill.bad{background:linear-gradient(90deg,#E53E3E,#DD6B20)}
+.roi-bar-fill.good{background:linear-gradient(90deg,var(--teal2),var(--teal))}
 
-/* ── RESPONSIVE ── */
-@media(max-width:900px) {
-  .cover { grid-template-columns: 1fr; }
-  .cover-right { display: none; }
-  .pillars, .gar-grid, .two-col-check { grid-template-columns: 1fr; }
-  .team-grid { grid-template-columns: 1fr 1fr; }
-  .section { padding: 64px 6%; }
+/* ESPOSIZIONE PRO */
+.expo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.expo-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:24px;border-top:2px solid var(--teal)}
+.expo-card .expo-n{font-family:var(--fd);font-size:36px;font-weight:300;color:var(--teal);line-height:1;margin-bottom:6px}
+.expo-card .expo-title{font-size:13px;font-weight:600;color:rgba(255,255,255,0.9);margin-bottom:8px}
+.expo-card .expo-desc{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.6}
+
+/* ROI TABLE */
+.roi-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:32px}
+.roi-table th{padding:14px 18px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.5px;color:var(--bianco)}
+.roi-table th:nth-child(1){background:#1A2A2A;text-align:left;border-radius:8px 0 0 0}
+.roi-table th:nth-child(2){background:var(--teal3)}
+.roi-table th:nth-child(3){background:var(--teal2)}
+.roi-table th:nth-child(4){background:var(--teal);border-radius:0 8px 0 0}
+.roi-table td{padding:12px 18px;border-bottom:1px solid var(--border);color:#555}
+.roi-table td:first-child{font-weight:500;color:var(--nero)}
+.roi-table td:not(:first-child){text-align:center}
+.roi-table tr:nth-child(even) td{background:var(--crema)}
+.roi-table .total-row td{background:var(--light)!important;font-weight:700;font-size:14px;padding:18px;border-top:2px solid var(--teal)}
+.roi-table .total-row td:not(:first-child){color:var(--teal2);font-family:var(--fd);font-size:20px}
+
+/* GAR CARDS */
+.gar-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.gar-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:28px;border-top:2px solid var(--teal)}
+.gar-card h3{color:var(--bianco)!important;font-size:16px;margin-bottom:10px}
+.gar-card p{font-size:13px;color:rgba(255,255,255,0.55)!important;line-height:1.7}
+.gar-icon{font-size:28px;margin-bottom:14px;display:block}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.team-card{background:var(--bianco);border:1px solid var(--border);border-radius:10px;padding:20px;border-left:3px solid var(--teal)}
+.team-card .role{font-size:12px;font-weight:600;color:var(--teal2);margin-bottom:6px;letter-spacing:.5px}
+.team-card .desc{font-size:12px;color:#666;line-height:1.6}
+
+/* EXTRA TABLE */
+.extra-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:24px}
+.extra-table th{background:var(--teal);color:var(--bianco);padding:12px 16px;text-align:left;font-size:11px;letter-spacing:.5px;font-weight:600}
+.extra-table th:first-child{border-radius:8px 0 0 0}
+.extra-table th:last-child{border-radius:0 8px 0 0}
+.extra-table td{padding:12px 16px;border-bottom:1px solid var(--border);color:#555}
+.extra-table tr:nth-child(even) td{background:var(--crema)}
+
+/* CTA */
+.cta-final{background:var(--teal);padding:96px 10%;text-align:center}
+.cta-final .label{color:rgba(255,255,255,0.5);display:block;text-align:center}
+.cta-final h2{font-family:var(--fd);font-size:clamp(36px,5vw,72px);font-weight:300;color:var(--bianco);letter-spacing:-1px;margin:12px 0 24px}
+.cta-final p{font-size:16px;color:rgba(255,255,255,0.75);max-width:560px;margin:0 auto 40px;line-height:1.75}
+.cta-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.cta-pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:var(--bianco);padding:8px 18px;border-radius:30px;font-size:12px;font-weight:500}
+.cta-links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.cta-links a{font-family:var(--fm);font-size:11px;letter-spacing:2px;color:rgba(255,255,255,0.6);text-decoration:none;text-transform:uppercase}
+.cta-links a:hover{color:var(--bianco)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.on{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .cover{grid-template-columns:1fr}
+  .cover-right{display:none}
+  .pillars,.gar-grid,.comparison-grid,.expo-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .two-col-check{grid-template-columns:1fr}
+  .section{padding:64px 6%}
 }
 </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════════════════════ COVER -->
+<!-- COVER -->
 <section class="cover">
   <div class="cover-left">
-    <div>
-      <div class="cover-logo">Protocollo Estetico <span>×</span> Figurella Isola</div>
-    </div>
+    <div><div class="cover-logo">Protocollo Estetico <span>×</span> Figurella Isola</div></div>
     <div>
       <div class="cover-eyebrow">Proposta Strategica Riservata — 2026</div>
-      <h1 class="cover-title serif">
-        Protocollo<br>
-        Estetico<br>
-        <em>× Figurella</em>
-      </h1>
+      <h1 class="cover-title">Protocollo<br>Estetico<br><em>× Figurella</em></h1>
       <p class="cover-sub">Sistema completo di acquisizione clienti e comunicazione per 17 centri in Lombardia ed Emilia-Romagna.</p>
     </div>
     <div>
       <div class="cover-line"></div>
       <div class="cover-stats">
-        <div><div class="cover-stat-n serif">17</div><div class="cover-stat-l">Centri Figurella</div></div>
-        <div><div class="cover-stat-n serif">18.500 €</div><div class="cover-stat-l">Investimento mensile (Proposta 1)</div></div>
-        <div><div class="cover-stat-n serif">124k €+</div><div class="cover-stat-l">Potenziale ROI mensile — scenario medio</div></div>
+        <div><div class="cover-stat-n">17</div><div class="cover-stat-l">Centri Figurella</div></div>
+        <div><div class="cover-stat-n">18.500 €</div><div class="cover-stat-l">Investimento mensile (Proposta 1)</div></div>
+        <div><div class="cover-stat-n">124k €+</div><div class="cover-stat-l">Potenziale ROI mensile — scenario medio</div></div>
       </div>
     </div>
   </div>
   <div class="cover-right">
-    <div class="cover-right-top">
-      <div class="label" style="color:rgba(255,255,255,0.45)">Sommario</div>
-    </div>
+    <div class="cover-right-top"><div class="label" style="color:rgba(255,255,255,0.45)">Sommario</div></div>
     <ul class="cover-toc">
-      <li><span class="n">01</span> Analisi situazione attuale</li>
-      <li><span class="n">02</span> Soluzione strategica — Il Metodo</li>
-      <li><span class="n">03</span> Proposta 1 — Ecosistema completo</li>
-      <li><span class="n">04</span> Proposta 2 — Solo acquisizione</li>
-      <li><span class="n">05</span> Budget e proiezione ROI</li>
-      <li><span class="n">06</span> Garanzia a rischio condiviso</li>
-      <li><span class="n">07</span> Team dedicato</li>
-      <li><span class="n">08</span> Servizi aggiuntivi</li>
+      <li><span class="n">01</span>Analisi situazione attuale</li>
+      <li><span class="n">02</span>Soluzione strategica — Il Metodo</li>
+      <li><span class="n">03</span>Prima vs Dopo — Il paragone</li>
+      <li><span class="n">04</span>Proposta 1 — Ecosistema completo</li>
+      <li><span class="n">05</span>Proposta 2 — Solo acquisizione</li>
+      <li><span class="n">06</span>Budget e proiezione ROI</li>
+      <li><span class="n">07</span>Garanzia a rischio condiviso</li>
+      <li><span class="n">08</span>Team dedicato</li>
+      <li><span class="n">09</span>Servizi aggiuntivi</li>
     </ul>
-    <div class="cover-bottom">
-      <a href="https://protocolloestetico.com" target="_blank">protocolloestetico.com</a>
-    </div>
+    <div class="cover-bottom"><a href="https://protocolloestetico.com" target="_blank">protocolloestetico.com</a></div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════ LETTERA -->
+<!-- LETTERA -->
 <div class="letter-page">
   <div class="letter-inner reveal">
     <span class="label">Lettera di presentazione</span>
-    <p class="greeting serif">Caro Marco,</p>
-    <p>In base alla nostra analisi approfondita, alla call conoscitiva e al documento di brief che ci hai fornito, abbiamo mappato con precisione la situazione attuale dei 17 centri Figurella Isola e le sfide che stai affrontando con la gestione marketing attuale.</p>
-    <p>Quello che trovi in questo documento non è una proposta generica. È un sistema costruito specificamente sulla struttura di Figurella: 17 centri su 5 società, con le loro peculiarità geografiche, le offerte nazionali, il posizionamento medico/lifestyle e le zone da rispettare per non creare interferenze tra affiliati. Ogni dettaglio è stato pensato per massimizzare il ritorno e minimizzare la complessità operativa per il tuo team.</p>
-    <p>Abbiamo formulato due opzioni operative — una completa e una focalizzata sull'acquisizione — con una garanzia a rischio condiviso. Se non portiamo i risultati, li finanziamo di tasca nostra. Siamo pronti a costruire qualcosa di grande insieme.</p>
+    <p class="greeting">Caro Marco,</p>
+    <p>In base alla nostra analisi approfondita, alla call conoscitiva e al brief che ci hai fornito, abbiamo mappato con precisione la situazione attuale dei 17 centri Figurella Isola e le sfide che stai affrontando con la gestione marketing attuale.</p>
+    <p>Quello che trovi in questo documento non è una proposta generica. È un sistema costruito specificamente sulla struttura di Figurella: 17 centri su 5 società, con le loro peculiarità geografiche, le offerte nazionali, il posizionamento medico/lifestyle e le zone da rispettare per non creare interferenze tra affiliati.</p>
+    <p>Abbiamo formulato due opzioni operative con una garanzia a rischio condiviso: se non portiamo i risultati, li finanziamo di tasca nostra. Siamo pronti a costruire qualcosa di grande insieme.</p>
     <div class="sign">Il team Protocollo Estetico</div>
-    <p style="font-size:12px;color:var(--teal);margin-top:6px;">protocolloestetico.com</p>
+    <p style="font-size:12px;color:var(--teal);margin-top:6px">protocolloestetico.com</p>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════ SEZ 01 -->
+<!-- SEZ 01: CRITICITA -->
 <section class="section light-bg">
   <div class="section-inner">
     <span class="label reveal">01 — Analisi della situazione attuale</span>
     <h2 class="display reveal">Le criticità<br>che abbiamo <em>rilevato.</em></h2>
-    <p class="lead reveal">Dopo la centralizzazione della comunicazione nel 2023, le performance sono calate. Abbiamo analizzato le campagne attive, le pagine social e il modulo di acquisizione. Il quadro è chiaro.</p>
-
+    <p class="lead reveal">Dopo la centralizzazione della comunicazione nel 2023, le performance sono calate. Abbiamo analizzato le campagne attive, le pagine social e il modulo di acquisizione.</p>
     <table class="crit-table reveal">
-      <tr>
-        <td>Messaggi deboli</td>
-        <td>Le campagne attuali (es. "Prova 1 mese Figurella") sono prettamente promozionali, prive di elementi differenzianti. Non si capisce per chi è il servizio né cosa lo distingue. Il prezzo appare solo alla fine del form — UX da correggere immediatamente.</td>
-      </tr>
-      <tr>
-        <td>Formato inadeguato</td>
-        <td>Video da 30 secondi con musica di sottofondo. Nessun hook narrativo, nessun volto del referente, il Metodo Figurella non viene comunicato. I contenuti statici non coinvolgono.</td>
-      </tr>
-      <tr>
-        <td>Dispersione</td>
-        <td>Pagine frammentate (6 solo per Milano) impossibili da alimentare con contenuti di qualità. Budget pubblicitario disperso senza strategia di geolocalizzazione precisa per zona.</td>
-      </tr>
-      <tr>
-        <td>Target sbagliato</td>
-        <td>Contatti fuori target (uomini, candidati di lavoro) per gestione scorretta degli strumenti. Il vincolo fondamentale di pubblico esclusivamente femminile non veniva rispettato.</td>
-      </tr>
+      <tr><td>Messaggi deboli</td><td>Campagne prettamente promozionali, prive di elementi differenzianti. Non si capisce per chi è il servizio. Il prezzo appare solo alla fine del form — UX da correggere.</td></tr>
+      <tr><td>Formato inadeguato</td><td>Video 30 sec con musica di sottofondo. Nessun hook narrativo, nessun volto del referente, il Metodo Figurella non viene comunicato.</td></tr>
+      <tr><td>Dispersione</td><td>Pagine frammentate (6 solo per Milano) impossibili da alimentare con qualità. Budget disperso senza strategia di geolocalizzazione precisa.</td></tr>
+      <tr><td>Target sbagliato</td><td>Contatti fuori target (uomini, candidati di lavoro) per gestione scorretta degli strumenti. Il vincolo di pubblico esclusivamente femminile non veniva rispettato.</td></tr>
     </table>
-
-    <h3 style="margin-top:56px;margin-bottom:20px;" class="reveal">I vincoli fondamentali da rispettare</h3>
+    <h3 style="margin-top:56px;margin-bottom:20px" class="reveal">I vincoli fondamentali da rispettare</h3>
     <div class="vincoli reveal">
-      <div class="vincolo">
-        <div class="vincolo-key">Posizionamento</div>
-        <div class="vincolo-val">Figurella non è un centro estetico. È un'organizzazione basata sulla salute, corretto stile di vita e movimento, supportata da medici, osteopati e nutrizionisti. La comunicazione deve rispecchiare questa autorevolezza, rispettando rigorosamente le linee guida del brand.</div>
-      </div>
-      <div class="vincolo">
-        <div class="vincolo-key">Geo-fencing</div>
-        <div class="vincolo-val">Le campagne devono escludere tassativamente (tramite CAP) le zone di Segrate, Buccinasco, Lissone, Seregno, Vimercate e Cantù per non interferire con altri affiliati Figurella.</div>
-      </div>
-      <div class="vincolo">
-        <div class="vincolo-key">Offerte nazionali</div>
-        <div class="vincolo-val">Le leve di marketing si allineano al calendario nazionale Figurella (es. Programma Estate, 8 sedute a 299€). Ogni campagna segue colori, loghi e parole approvate dal brand.</div>
-      </div>
+      <div class="vincolo"><div class="vincolo-key">Posizionamento</div><div class="vincolo-val">Figurella non è un centro estetico. È un'organizzazione basata sulla salute, corretto stile di vita e movimento, supportata da medici, osteopati e nutrizionisti. La comunicazione deve rispecchiare questa autorevolezza.</div></div>
+      <div class="vincolo"><div class="vincolo-key">Geo-fencing</div><div class="vincolo-val">Le campagne devono escludere tassativamente (tramite CAP) le zone di Segrate, Buccinasco, Lissone, Seregno, Vimercate e Cantù per non interferire con altri affiliati.</div></div>
+      <div class="vincolo"><div class="vincolo-key">Offerte nazionali</div><div class="vincolo-val">Le campagne si allineano al calendario nazionale Figurella (es. Programma Estate, 8 sedute a 299€). Ogni contenuto segue colori, loghi e parole approvate dal brand.</div></div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- ══════════════════════════════════════════════════ SEZ 02 -->
+<!-- SEZ 02: SOLUZIONE -->
 <section class="section">
   <div class="section-inner">
     <span class="label reveal">02 — La soluzione strategica</span>
     <h2 class="display reveal">Il Metodo<br>Protocollo Estetico<br><em>applicato a 17 centri.</em></h2>
-    <p class="lead reveal">17 campagne indipendenti, una per centro. La struttura sarà rigorosamente singola e geolocalizzata per ogni sede — non aggregata, non condivisa — per massimizzare resa e tracciabilità.</p>
-
+    <p class="lead reveal">17 campagne indipendenti, una per centro — geolocalizzate, non aggregate — per massimizzare resa e tracciabilità.</p>
     <div class="pillars">
-      <div class="pillar reveal">
-        <span class="pillar-icon">⚙️</span>
-        <h3>Ecosistema di Conversione</h3>
-        <p>CRM dedicato per ogni centro con accessi individuali. Automazioni WhatsApp ed email educative per scaldare il contatto prima della chiamata. Bot AI per riattivare la banca dati dormiente (in sviluppo).</p>
+      <div class="pillar reveal"><span class="pillar-icon">⚙️</span><h3>Ecosistema di Conversione</h3><p>CRM dedicato per ogni centro con accessi individuali. Automazioni WhatsApp ed email educative per scaldare il contatto prima della chiamata. Bot AI per riattivare la banca dati dormiente (in sviluppo).</p></div>
+      <div class="pillar reveal"><span class="pillar-icon">📄</span><h3>Landing Page Educative</h3><p>Una pagina per ogni zona dove si spiega il Metodo Figurella, la filosofia e i risultati — non solo lo sconto. Il contatto arriva già qualificato prima di lasciare i dati.</p></div>
+      <div class="pillar reveal"><span class="pillar-icon">🎥</span><h3>Produzione Video ad Alto Volume</h3><p>153 hook + 68 body + 34 video struttura per GDR. Contenuti specifici per zona, offerta e target demografico. Ogni centro ha la sua libreria video dedicata.</p></div>
+      <div class="pillar reveal"><span class="pillar-icon">📊</span><h3>Gestione e Ottimizzazione</h3><p>Ottimizzazione continua del costo per contatto. Dashboard KPI live accessibile ai titolari. Check settimanale per ogni centro.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEZ 03: PRIMA vs DOPO ══════════════════════════════════════════════════ -->
+<section class="comparison-section">
+  <div class="section-inner">
+    <span class="label reveal">03 — Prima vs Dopo</span>
+    <h2 class="display reveal" style="color:var(--bianco)">Campagna statica<br>vs campagna <em>che converte.</em></h2>
+    <p style="font-size:16px;line-height:1.75;color:rgba(255,255,255,0.45);max-width:680px;margin-bottom:0" class="reveal">La differenza tra investire e sprecare budget non è il prodotto — è la strategia di comunicazione. Ecco perché i vostri risultati attuali non riflettono il valore reale di Figurella.</p>
+
+    <div class="comparison-grid" style="margin-top:48px">
+
+      <!-- BEFORE -->
+      <div class="before-card reveal">
+        <div class="card-header">
+          <span class="card-tag">Prima — Approccio attuale</span>
+        </div>
+        <div class="card-body">
+          <!-- Mock ad statico -->
+          <div class="mock-ad">
+            <div class="mock-ad-visual" style="background:linear-gradient(135deg,#1a2a2a,#2a3a3a);flex-direction:column;gap:8px">
+              <span style="font-size:40px;opacity:.2">🖼️</span>
+              <span style="font-size:11px;color:rgba(255,255,255,0.2);letter-spacing:1px">IMMAGINE STATICA GENERICA</span>
+              <div style="position:absolute;top:10px;right:10px;background:rgba(229,62,62,0.6);border-radius:4px;padding:3px 8px;font-size:9px;color:white">⚠ Nessun volto</div>
+            </div>
+            <div class="mock-ad-overlay" style="position:relative;background:#1A2A2A;padding:12px 14px">
+              <p style="font-size:12px;color:rgba(255,255,255,0.5);font-weight:600;margin-bottom:4px">🔴 "Prova 1 mese Figurella!"</p>
+              <p style="font-size:10px;color:rgba(255,255,255,0.3)">Clicca per saperne di più...</p>
+            </div>
+            <div class="mock-ad-bar">
+              <span>Figurella Milano</span>
+              <span class="mock-ad-cta" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.4)">Ulteriori informazioni</span>
+            </div>
+          </div>
+          <!-- Problems -->
+          <div class="problem-list">
+            <div class="problem-item"><span class="problem-icon">❌</span><div class="problem-text"><strong>Messaggio vago e generico</strong>Non spiega per chi è, cosa include, perché è diverso da qualsiasi altra palestra.</div></div>
+            <div class="problem-item"><span class="problem-icon">❌</span><div class="problem-text"><strong>Zero identità visiva</strong>Nessun volto, nessun professionista riconoscibile. Il cliente non sa chi c'è dietro.</div></div>
+            <div class="problem-item"><span class="problem-icon">❌</span><div class="problem-text"><strong>Target non filtrato</strong>L'inserzione raggiunge chiunque — uomini, ragazzi di 18 anni, chi cerca lavoro. Budget disperso.</div></div>
+            <div class="problem-item"><span class="problem-icon">❌</span><div class="problem-text"><strong>Prezzo nascosto</strong>Il costo (299€) appare solo alla fine del form — le aspettative non sono allineate, i lead si fredano.</div></div>
+            <div class="problem-item"><span class="problem-icon">❌</span><div class="problem-text"><strong>Nessun follow-up strutturato</strong>Il lead arriva, viene chiamato una volta. Se non risponde, è perso per sempre.</div></div>
+          </div>
+          <!-- KPI bad -->
+          <div style="margin-top:20px;background:rgba(229,62,62,0.05);border:1px solid rgba(229,62,62,0.15);border-radius:8px;padding:14px">
+            <div style="font-family:var(--fm);font-size:9px;letter-spacing:2px;color:rgba(229,62,62,0.6);margin-bottom:10px">RISULTATI TIPICI</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+              <div><div style="font-size:20px;font-weight:700;color:#E53E3E">~8€</div><div style="font-size:9px;color:rgba(255,255,255,0.3)">Costo/lead</div></div>
+              <div><div style="font-size:20px;font-weight:700;color:#DD6B20">~5%</div><div style="font-size:9px;color:rgba(255,255,255,0.3)">Conv. vendita</div></div>
+              <div><div style="font-size:20px;font-weight:700;color:#E53E3E">Basso</div><div style="font-size:9px;color:rgba(255,255,255,0.3)">Retention</div></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pillar reveal">
-        <span class="pillar-icon">📄</span>
-        <h3>Landing Page Educative</h3>
-        <p>Una pagina per ogni zona dove si spiega il Metodo Figurella, la filosofia e i risultati — non solo lo sconto. Il contatto arriva già qualificato prima di lasciare i dati.</p>
+
+      <!-- AFTER -->
+      <div class="after-card reveal">
+        <div class="card-header">
+          <span class="card-tag">Dopo — Il nostro sistema</span>
+        </div>
+        <div class="card-body">
+          <!-- Mock ad PE -->
+          <div class="mock-ad mock-ad-after">
+            <div class="mock-ad-visual" style="background:linear-gradient(135deg,#002828,#005555)">
+              <div class="mock-avatar">👩‍⚕️</div>
+              <div class="hook-text">
+                <p>"Sei anni che cerchi di perdere peso senza risultati? Ecco perché non funziona — e come lo risolviamo in 8 settimane."</p>
+              </div>
+              <div style="position:absolute;top:10px;right:10px;background:rgba(0,181,184,0.7);border-radius:4px;padding:3px 8px;font-size:9px;color:white">✓ Hook narrativo</div>
+            </div>
+            <div style="background:#0A2020;padding:12px 14px">
+              <p style="font-size:11px;color:rgba(255,255,255,0.8);font-weight:600;margin-bottom:3px">Figurella Milano Isola — Metodo scientifico</p>
+              <p style="font-size:10px;color:rgba(0,181,184,0.7)">Posti limitati per zona · Solo donne</p>
+            </div>
+            <div class="mock-ad-bar" style="background:#0A2020">
+              <span style="color:rgba(255,255,255,0.4);font-size:10px">Figurella Milano Isola</span>
+              <span style="background:var(--teal);color:white;font-size:10px;padding:4px 12px;border-radius:4px;font-weight:600">Prenota ora →</span>
+            </div>
+          </div>
+          <!-- Pros -->
+          <div class="pro-list">
+            <div class="pro-item"><span class="pro-icon">✅</span><div class="pro-text"><strong>Hook narrativo personalizzato</strong>Il video apre con il dolore della cliente target — non con l'offerta. Crea identificazione immediata.</div></div>
+            <div class="pro-item"><span class="pro-icon">✅</span><div class="pro-text"><strong>Volto reale del centro</strong>La referente appare in video. Il cliente la conosce prima dell'appuntamento — già fiducia costruita.</div></div>
+            <div class="pro-item"><span class="pro-icon">✅</span><div class="pro-text"><strong>Target chirurgico</strong>Solo donne, per zona, per fascia d'età, per obiettivo (dimagrire, tonicità, salute). Zero dispersione.</div></div>
+            <div class="pro-item"><span class="pro-icon">✅</span><div class="pro-text"><strong>Landing page educativa</strong>Prima di lasciare i dati, la cliente capisce il Metodo Figurella. Arriva all'appuntamento già convinta.</div></div>
+            <div class="pro-item"><span class="pro-icon">✅</span><div class="pro-text"><strong>Nurturing automatico</strong>Sequenza WhatsApp + email + richiami. Il lead non viene mai perso — viene coltivato fino alla vendita.</div></div>
+          </div>
+          <!-- KPI good -->
+          <div style="margin-top:20px;background:rgba(0,181,184,0.04);border:1px solid rgba(0,181,184,0.15);border-radius:8px;padding:14px">
+            <div style="font-family:var(--fm);font-size:9px;letter-spacing:2px;color:rgba(0,181,184,0.6);margin-bottom:10px">RISULTATI ATTESI</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+              <div><div style="font-size:20px;font-weight:700;color:var(--teal)">3-5€</div><div style="font-size:9px;color:rgba(255,255,255,0.3)">Costo/lead</div></div>
+              <div><div style="font-size:20px;font-weight:700;color:var(--teal)">20%+</div><div style="font-size:9px;color:rgba(255,255,255,0.3)">Conv. vendita</div></div>
+              <div><div style="font-size:20px;font-weight:700;color:var(--teal)">Alto</div><div style="font-size:9px;color:rgba(255,255,255,0.3)">Retention</div></div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="pillar reveal">
-        <span class="pillar-icon">🎥</span>
-        <h3>Produzione Video ad Alto Volume</h3>
-        <p>153 hook + 68 body + 34 video struttura per GDR. Contenuti specifici per zona, offerta e target demografico. Ogni centro ha la sua libreria video dedicata — non un unico spot per tutti.</p>
+    </div>
+
+    <!-- BARRE COMPARAZIONE -->
+    <div class="roi-bar-section reveal">
+      <h4>CONFRONTO PERFORMANCE — CAMPAGNA STATICA VS SISTEMA PROTOCOLLO ESTETICO</h4>
+      <div class="roi-bar-item">
+        <div class="roi-bar-label"><span>Qualità del lead (intenzione di acquisto)</span><span>+4x con il nostro sistema</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div><div style="font-size:9px;color:rgba(229,62,62,0.6);margin-bottom:4px">Prima</div><div class="roi-bar-track"><div class="roi-bar-fill bad" style="width:20%"></div></div></div>
+          <div><div style="font-size:9px;color:rgba(0,181,184,0.6);margin-bottom:4px">Dopo</div><div class="roi-bar-track"><div class="roi-bar-fill good" style="width:80%"></div></div></div>
+        </div>
       </div>
-      <div class="pillar reveal">
-        <span class="pillar-icon">📊</span>
-        <h3>Gestione e Ottimizzazione</h3>
-        <p>Ottimizzazione continua del costo per contatto. Dashboard KPI live accessibile ai titolari con metriche su lead, conversioni e valore portafoglio. Check settimanale per ogni centro.</p>
+      <div class="roi-bar-item" style="margin-top:16px">
+        <div class="roi-bar-label"><span>Tasso di conversione lead → vendita</span><span>Da 5% a 20%+</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div><div style="font-size:9px;color:rgba(229,62,62,0.6);margin-bottom:4px">Prima</div><div class="roi-bar-track"><div class="roi-bar-fill bad" style="width:15%"></div></div></div>
+          <div><div style="font-size:9px;color:rgba(0,181,184,0.6);margin-bottom:4px">Dopo</div><div class="roi-bar-track"><div class="roi-bar-fill good" style="width:75%"></div></div></div>
+        </div>
+      </div>
+      <div class="roi-bar-item" style="margin-top:16px">
+        <div class="roi-bar-label"><span>Efficienza budget pubblicitario (ROI/€ speso)</span><span>3-5x più efficiente</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div><div style="font-size:9px;color:rgba(229,62,62,0.6);margin-bottom:4px">Prima</div><div class="roi-bar-track"><div class="roi-bar-fill bad" style="width:25%"></div></div></div>
+          <div><div style="font-size:9px;color:rgba(0,181,184,0.6);margin-bottom:4px">Dopo</div><div class="roi-bar-track"><div class="roi-bar-fill good" style="width:90%"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERCHÉ ESPORSI -->
+    <div style="margin-top:56px">
+      <span class="label reveal" style="color:var(--teal)">Perché esporsi con il proprio volto cambia tutto</span>
+      <h2 class="display reveal" style="color:var(--bianco);margin-bottom:16px">Il volto <em>vende.</em><br>Il brand rimane.</h2>
+      <p style="font-size:15px;line-height:1.75;color:rgba(255,255,255,0.45);max-width:680px;margin-bottom:0" class="reveal">Il 74% delle persone decide di acquistare da qualcuno che conosce già visivamente. Un'inserzione con un volto reale genera il doppio dell'engagement rispetto a un'immagine statica. Non è una questione estetica — è psicologia del comportamento d'acquisto.</p>
+      <div class="expo-grid">
+        <div class="expo-card reveal">
+          <div class="expo-n">2×</div>
+          <div class="expo-title">Engagement sul video</div>
+          <div class="expo-desc">Un video con un volto reale che parla direttamente alla cliente genera il doppio dei click e delle richieste rispetto a un'immagine statica o a un video con musica.</div>
+        </div>
+        <div class="expo-card reveal">
+          <div class="expo-n">74%</div>
+          <div class="expo-title">Preferenza per persone conosciute</div>
+          <div class="expo-desc">La maggioranza dei clienti preferisce acquistare da qualcuno che ha già visto e sentito. Il video costruisce quella familiarità prima ancora del primo appuntamento.</div>
+        </div>
+        <div class="expo-card reveal">
+          <div class="expo-n">3×</div>
+          <div class="expo-title">Retention post acquisto</div>
+          <div class="expo-desc">Le clienti acquisite tramite video personale hanno un tasso di rinnovo tre volte superiore. Hanno scelto la persona, non solo il servizio — e tornano per la stessa ragione.</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════ SEZ 03 -->
+<!-- SEZ 04: PROPOSTA 1 -->
 <section class="section light-bg">
   <div class="section-inner">
-    <span class="label reveal">03 — Proposta 1</span>
+    <span class="label reveal">04 — Proposta 1</span>
     <h2 class="display reveal">Ecosistema <em>Completo.</em></h2>
-    <p class="lead reveal">Acquisizione clienti + piano editoriale organico. Questa soluzione vi slega totalmente dall'operatività marketing, coprendo sia la generazione contatti che l'immagine quotidiana sui social.</p>
-
+    <p class="lead reveal">Acquisizione clienti + piano editoriale organico. Questa soluzione vi slega totalmente dall'operatività marketing.</p>
     <div class="price-banner reveal">
       <div>
         <div class="label">Investimento mensile</div>
-        <div class="price serif">18.500 €<span class="price-period">/ mese</span></div>
+        <div class="price">18.500 €<span class="price-period">/ mese</span></div>
         <div class="price-note">Accordo semestrale · 6 mesi</div>
       </div>
-      <div style="color:rgba(255,255,255,0.4);font-size:13px;max-width:360px;line-height:1.7;">
-        Include GDR annuali, piano editoriale completo, CRM dedicato, automazioni e gestione campagne per tutti i 17 centri.
-      </div>
+      <div style="color:rgba(255,255,255,0.4);font-size:13px;max-width:360px;line-height:1.7">Include GDR annuali, piano editoriale, CRM, automazioni e gestione campagne per tutti i 17 centri.</div>
     </div>
-
-    <h3 class="reveal">A. Giornate di Registrazione (GDR) — Video Ads</h3>
-    <p class="body-text reveal">4 GDR annuali allineate al calendario offerte Figurella. 2 centri pilota a Milano dove convergono i referenti. Troupe: 4 operatori + 2 responsabili. In 1 giornata si produce tutto il materiale per le 17 zone.</p>
-
+    <h3 class="reveal">A. Giornate di Registrazione (4 GDR/anno)</h3>
+    <p class="body-text reveal">2 centri pilota a Milano. Troupe: 4 operatori + 2 responsabili. In 1 giornata si produce tutto il materiale per le 17 zone.</p>
     <table class="gdr-table reveal">
-      <thead>
-        <tr><th>Tipologia video</th><th>Offerta 1 (prioritaria)</th><th>Offerta 2</th><th>Totale GDR</th></tr>
-      </thead>
+      <thead><tr><th>Tipologia video</th><th>Offerta 1</th><th>Offerta 2</th><th>Totale GDR</th></tr></thead>
       <tbody>
         <tr><td>Video Hook (ganci)</td><td>6 per zona</td><td>3 per zona</td><td>153</td></tr>
         <tr><td>Video Body</td><td>2 per zona</td><td>2 per zona</td><td>68</td></tr>
-        <tr><td>Video VSL + conferma appuntamento</td><td>2 per zona</td><td>—</td><td>34</td></tr>
+        <tr><td>Video VSL + conferma</td><td>2 per zona</td><td>—</td><td>34</td></tr>
         <tr><td>Foto e grafiche</td><td>Incluse</td><td>Incluse</td><td>—</td></tr>
       </tbody>
     </table>
-
-    <h3 style="margin-top:48px;" class="reveal">B. Piano Editoriale Organico (3 post/settimana)</h3>
+    <h3 style="margin-top:48px" class="reveal">B. Piano Editoriale Organico (3 post/settimana)</h3>
     <div class="two-col-check reveal">
-      <div class="check-item">2 post generali condivisi su tutti i 17 centri (metodo, brand, novità)</div>
-      <div class="check-item">1 post individuale specifico per ogni centro</div>
-      <div class="check-item">16 contenuti generali ogni 2 mesi da pubblicare in collaborazione</div>
-      <div class="check-item">136 contenuti singoli (8 per centro ogni 2 mesi)</div>
-      <div class="check-item">Format replicabili per ogni titolare (es. testimonianze clienti)</div>
-      <div class="check-item">Piano editoriale definito in call bimestrale con referente</div>
-      <div class="check-item">Registrazioni ogni 2 mesi nei 2 centri pilota a Milano</div>
-      <div class="check-item">4 operatori video + 2 responsabili logistica</div>
+      <div class="check-item">2 post generali su tutti i 17 centri</div>
+      <div class="check-item">1 post individuale per ogni centro</div>
+      <div class="check-item">16 contenuti generali ogni 2 mesi</div>
+      <div class="check-item">136 contenuti singoli (8/centro bimestrale)</div>
+      <div class="check-item">Format replicabili per ogni titolare</div>
+      <div class="check-item">Piano editoriale in call bimestrale</div>
+      <div class="check-item">Registrazioni ogni 2 mesi nei centri pilota</div>
+      <div class="check-item">4 operatori + 2 responsabili logistica</div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════ SEZ 04 -->
+<!-- SEZ 05: PROPOSTA 2 — FIX: no team commerciale -->
 <section class="section">
   <div class="section-inner">
-    <span class="label reveal">04 — Proposta 2</span>
+    <span class="label reveal">05 — Proposta 2</span>
     <h2 class="display reveal">Solo <em>Acquisizione.</em></h2>
-    <p class="lead reveal">Focus totale sulla generazione di contatti e fatturato. Esclude la gestione del piano editoriale organico, concentrando tutto il budget sull'acquisizione clienti.</p>
-
+    <p class="lead reveal">Focus totale sulla generazione di contatti e fatturato. Esclude piano editoriale organico e team commerciale di qualifica — la gestione dei lead avviene internamente al vostro team.</p>
     <div class="price-banner reveal">
       <div>
         <div class="label">Investimento mensile</div>
-        <div class="price serif">15.300 €<span class="price-period">/ mese</span></div>
+        <div class="price">15.300 €<span class="price-period">/ mese</span></div>
         <div class="price-note">Accordo semestrale · 6 mesi</div>
       </div>
-      <div style="color:rgba(255,255,255,0.4);font-size:13px;max-width:360px;line-height:1.7;">
-        Include CRM, landing page, 4 GDR annuali per video ads, gestione campagne e ottimizzazione per tutti i 17 centri. Senza piano editoriale organico.
-      </div>
+      <div style="color:rgba(255,255,255,0.4);font-size:13px;max-width:360px;line-height:1.7">Include CRM, landing page, 4 GDR annuali per video ads e gestione campagne. Senza piano editoriale e senza team di qualifica lead.</div>
     </div>
-
     <h3 class="reveal">Cosa include</h3>
-    <div class="two-col-check reveal" style="margin-bottom:32px;">
-      <div class="check-item">17 campagne geolocalizzate indipendenti (una per centro)</div>
-      <div class="check-item">CRM dedicato con automazioni WhatsApp ed email per ogni centro</div>
-      <div class="check-item">Landing page educative specifiche per zona</div>
+    <div class="two-col-check reveal" style="margin-bottom:32px">
+      <div class="check-item">17 campagne geolocalizzate indipendenti</div>
+      <div class="check-item">CRM dedicato con automazioni per ogni centro</div>
+      <div class="check-item">Landing page educative per zona</div>
       <div class="check-item">4 GDR annuali (153 hook + 68 body + 34 struttura)</div>
-      <div class="check-item">Team commerciale per qualifica e gestione lead</div>
       <div class="check-item">Dashboard KPI live per ogni titolare</div>
-      <div class="check-item">Ottimizzazione continua delle campagne Meta</div>
-      <div class="check-item">Esclusiva sui CAP per tutta la durata del contratto</div>
+      <div class="check-item">Ottimizzazione continua campagne Meta</div>
+      <div class="check-item">Esclusiva sui CAP per tutta la durata</div>
+      <div class="check-item">Automazioni WhatsApp ed email sui lead</div>
     </div>
-
-    <div style="background:var(--crema);border-left:3px solid var(--teal);padding:20px 24px;border-radius:0 8px 8px 0;font-size:14px;color:#666;line-height:1.7;" class="reveal">
-      <strong style="color:var(--teal2);">Differenza rispetto alla Proposta 1:</strong> Non include la gestione del piano editoriale organico (post social settimanali). I contenuti delle pagine vengono gestiti internamente dai centri. Ideale per chi vuole massimizzare il ROI sull'acquisizione prima di investire nella comunicazione organica.
+    <div style="background:var(--crema);border-left:3px solid var(--teal);padding:20px 24px;border-radius:0 8px 8px 0;font-size:14px;color:#666;line-height:1.7" class="reveal">
+      <strong style="color:var(--teal2)">Differenza rispetto alla Proposta 1:</strong> Non include il piano editoriale organico (post social) né il team commerciale di qualifica e gestione lead. I contatti in arrivo vengono gestiti direttamente dal vostro staff interno. Ideale per chi ha già una struttura operativa di accoglienza e vuole massimizzare il ROI sull'acquisizione.
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════ SEZ 05 -->
+<!-- SEZ 06: ROI -->
 <section class="section light-bg">
   <div class="section-inner">
-    <span class="label reveal">05 — Budget e proiezione ROI</span>
+    <span class="label reveal">06 — Budget e proiezione ROI</span>
     <h2 class="display reveal">I numeri<br>parlano <em>da soli.</em></h2>
-    <p class="lead reveal">Budget consigliato: <strong>500 €/mese per centro</strong> (elastico). Volume totale atteso: <strong>680–1.200 lead mensili</strong> per l'intero gruppo. Tre scenari basati sui KPI storici Protocollo Estetico.</p>
-
+    <p class="lead reveal">Budget consigliato: <strong>500 €/mese per centro</strong> (elastico). Volume totale atteso: <strong>680–1.200 lead mensili</strong> per l'intero gruppo.</p>
     <table class="roi-table reveal">
-      <thead>
-        <tr>
-          <th>Metrica</th>
-          <th>Scenario 1<br><small>Prudenziale</small></th>
-          <th>Scenario 2<br><small>Medio — Target</small></th>
-          <th>Scenario 3<br><small>Ottimale</small></th>
-        </tr>
-      </thead>
+      <thead><tr><th>Metrica</th><th>Scenario 1<br><small>Prudenziale</small></th><th>Scenario 2<br><small>Medio</small></th><th>Scenario 3<br><small>Ottimale</small></th></tr></thead>
       <tbody>
         <tr><td>Lead mensili generati</td><td>700</td><td>900</td><td>1.000</td></tr>
         <tr><td>Conversione front-end</td><td>15%</td><td>20%</td><td>25%</td></tr>
         <tr><td>Pacchetti front-end venduti</td><td>105</td><td>180</td><td>250</td></tr>
         <tr><td>Incasso front-end (@ 299€)</td><td>31.395 €</td><td>53.820 €</td><td>74.750 €</td></tr>
-        <tr><td>Conversione a percorso backend</td><td>40%</td><td>40%</td><td>50%</td></tr>
+        <tr><td>Conversione a percorso</td><td>40%</td><td>40%</td><td>50%</td></tr>
         <tr><td>Percorsi backend venduti</td><td>42</td><td>72</td><td>125</td></tr>
         <tr><td>Ticket medio backend</td><td>1.000 €</td><td>1.200 €</td><td>1.500 €</td></tr>
         <tr><td>Incasso backend</td><td>42.000 €</td><td>86.400 €</td><td>187.500 €</td></tr>
-        <tr class="total-row">
-          <td>Potenziale mensile totale</td>
-          <td>73.395 €</td>
-          <td>140.220 €</td>
-          <td>262.250 €</td>
-        </tr>
+        <tr class="total-row"><td>Potenziale mensile totale</td><td>73.395 €</td><td>140.220 €</td><td>262.250 €</td></tr>
       </tbody>
     </table>
-
-    <div style="margin-top:28px;background:var(--bianco);border:1px solid var(--border);border-radius:8px;padding:20px 24px;font-size:13px;color:#666;line-height:1.7;" class="reveal">
-      <strong style="color:var(--teal2);">Non incluso nel calcolo:</strong> banca dati di contatti profilati riattivabili a costo zero tramite bot AI, posizionamento locale costruito per tutti i 17 centri, referenze spontanee e cross-selling futuro. Questi rappresentano il vero patrimonio aziendale generato nel tempo.
+    <div style="margin-top:28px;background:var(--bianco);border:1px solid var(--border);border-radius:8px;padding:20px 24px;font-size:13px;color:#666;line-height:1.7" class="reveal">
+      <strong style="color:var(--teal2)">Non incluso nel calcolo:</strong> banca dati di contatti profilati riattivabili a costo zero, posizionamento locale per tutti i 17 centri, referenze spontanee e cross-selling futuro.
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════ SEZ 06 -->
+<!-- SEZ 07: GARANZIA -->
 <section class="section dark">
   <div class="section-inner">
-    <span class="label reveal">06 — Garanzia a rischio condiviso</span>
-    <h2 class="display reveal" style="color:var(--bianco);">Se non portiamo<br>i risultati, li <em>finanziamo noi.</em></h2>
-    <p class="lead reveal" style="color:rgba(255,255,255,0.5);">Siamo consapevoli dell'impegno richiesto. Vogliamo che il rischio sia condiviso equamente. Per questo offriamo una garanzia unica nel mercato dell'estetica avanzata.</p>
-
+    <span class="label reveal">07 — Garanzia a rischio condiviso</span>
+    <h2 class="display reveal" style="color:var(--bianco)">Se non portiamo<br>i risultati, li <em>finanziamo noi.</em></h2>
+    <p class="lead reveal" style="color:rgba(255,255,255,0.5)">Siamo consapevoli dell'impegno richiesto. Vogliamo che il rischio sia condiviso equamente.</p>
     <div class="gar-grid">
-      <div class="gar-card reveal">
-        <span class="gar-icon">🛡️</span>
-        <h3>Garanzia di rientro completo</h3>
-        <p>Garantiamo il rientro completo dell'investimento (agenzia + budget pubblicitario) calcolato su incassi di front-end, back-end e referenze dirette durante il periodo di collaborazione.</p>
-      </div>
-      <div class="gar-card reveal">
-        <span class="gar-icon">↩️</span>
-        <h3>Se l'obiettivo non viene raggiunto</h3>
-        <p>Prolunghiamo gratuitamente per altri 2 mesi. Se il target non viene ancora raggiunto, rimborsiamo di tasca nostra la differenza mancante. Esempio: si investe 10 e si incassa 8 → rimborsiamo 2.</p>
-      </div>
-      <div class="gar-card reveal">
-        <span class="gar-icon">🤝</span>
-        <h3>Condizione unica richiesta</h3>
-        <p>Gestione dei contatti entro 48 ore lavorative e aggiornamento puntuale degli esiti nel CRM da parte delle assistenti dei centri. Senza questo, la garanzia non può essere applicata.</p>
-      </div>
-      <div class="gar-card reveal">
-        <span class="gar-icon">📍</span>
-        <h3>Esclusiva di zona</h3>
-        <p>Non acquisiremo né collaboreremo con nessun centro concorrente nei CAP di vostra pertinenza per tutta la durata del contratto. La vostra area è protetta.</p>
-      </div>
+      <div class="gar-card reveal"><span class="gar-icon">🛡️</span><h3>Garanzia di rientro completo</h3><p>Garantiamo il rientro completo dell'investimento (agenzia + budget pubblicitario) calcolato su incassi di front-end, back-end e referenze dirette.</p></div>
+      <div class="gar-card reveal"><span class="gar-icon">↩️</span><h3>Se l'obiettivo non viene raggiunto</h3><p>Prolunghiamo gratuitamente per altri 2 mesi. Se il target non viene ancora raggiunto, rimborsiamo la differenza di tasca nostra.</p></div>
+      <div class="gar-card reveal"><span class="gar-icon">🤝</span><h3>Condizione unica richiesta</h3><p>Gestione dei contatti entro 48 ore lavorative e aggiornamento puntuale degli esiti nel CRM da parte delle assistenti dei centri.</p></div>
+      <div class="gar-card reveal"><span class="gar-icon">📍</span><h3>Esclusiva di zona</h3><p>Non acquisiremo né collaboreremo con nessun centro concorrente nei CAP di vostra pertinenza per tutta la durata del contratto.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════ SEZ 07 -->
+<!-- SEZ 08: TEAM -->
 <section class="section">
   <div class="section-inner">
-    <span class="label reveal">07 — Il team dedicato</span>
+    <span class="label reveal">08 — Il team dedicato</span>
     <h2 class="display reveal">Le persone<br>dietro il <em>sistema.</em></h2>
-    <p class="lead reveal">Un team strutturato e dedicato esclusivamente al progetto Figurella. Ogni figura ha un ruolo preciso e un referente chiaro per i centri.</p>
-
+    <p class="lead reveal">Un team strutturato dedicato esclusivamente al progetto Figurella.</p>
     <div class="team-grid reveal">
-      <div class="team-card">
-        <div class="role">Project Manager</div>
-        <div class="desc">Riferimento quotidiano per tutti i centri. Gestisce urgenze operative e coordina le attività dell'intero team.</div>
-      </div>
-      <div class="team-card">
-        <div class="role">Strategist & Media Buyer</div>
-        <div class="desc">Sviluppo del funnel di acquisizione e gestione tecnica delle campagne Meta per tutti i 17 centri.</div>
-      </div>
-      <div class="team-card">
-        <div class="role">Social Media Strategist</div>
-        <div class="desc">Script per i contenuti e strategia editoriale. Definisce gli argomenti del piano bimestrale con il referente.</div>
-      </div>
-      <div class="team-card">
-        <div class="role">Social Media Creativa</div>
-        <div class="desc">Grafiche, caption, pubblicazione e coerenza visiva dei profili. Referente per la parte estetica dei contenuti.</div>
-      </div>
-      <div class="team-card">
-        <div class="role">Troupe Video</div>
-        <div class="desc">Videomaker + editor per la produzione di tutti i materiali video pubblicitari e organici durante le GDR.</div>
-      </div>
-      <div class="team-card">
-        <div class="role">Amministrazione</div>
-        <div class="desc">Riferimento per fatture, pagamenti e pratiche contabili. Gestione fluida dell'aspetto economico del contratto.</div>
-      </div>
+      <div class="team-card"><div class="role">Project Manager</div><div class="desc">Riferimento quotidiano per tutti i centri. Gestisce urgenze e coordina il team.</div></div>
+      <div class="team-card"><div class="role">Strategist & Media Buyer</div><div class="desc">Sviluppo funnel e gestione tecnica campagne Meta per 17 centri.</div></div>
+      <div class="team-card"><div class="role">Social Media Strategist</div><div class="desc">Script contenuti e strategia editoriale bimestrale con referente.</div></div>
+      <div class="team-card"><div class="role">Social Media Creativa</div><div class="desc">Grafiche, caption, pubblicazione e coerenza visiva dei profili.</div></div>
+      <div class="team-card"><div class="role">Troupe Video</div><div class="desc">Videomaker + editor per produzione materiali video nelle GDR.</div></div>
+      <div class="team-card"><div class="role">Amministrazione</div><div class="desc">Riferimento per fatture, pagamenti e pratiche contabili.</div></div>
     </div>
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════ SEZ 08 -->
+<!-- SEZ 09: EXTRA -->
 <section class="section light-bg">
   <div class="section-inner">
-    <span class="label reveal">08 — Servizi aggiuntivi su richiesta</span>
+    <span class="label reveal">09 — Servizi aggiuntivi su richiesta</span>
     <h2 class="display reveal">Opzioni <em>complementari.</em></h2>
-
     <table class="extra-table reveal">
-      <thead>
-        <tr><th>Servizio</th><th>Costo mensile</th><th>Note</th></tr>
-      </thead>
+      <thead><tr><th>Servizio</th><th>Costo mensile</th><th>Note</th></tr></thead>
       <tbody>
         <tr><td>Gestione community e commenti ads (17 centri)</td><td>100 € / centro</td><td>1.700 € totali / mese</td></tr>
         <tr><td>Gestione Google My Business (17 centri)</td><td>80 € / centro</td><td>1.360 € totali / mese</td></tr>
@@ -641,16 +627,17 @@ p.body-text { font-size: 14px; line-height: 1.75; color: var(--grigio); margin-b
   </div>
 </section>
 
-<!-- ══════════════════════════════════════════════════ CTA FINALE -->
+<!-- CTA FINALE -->
 <div class="cta-final">
   <span class="label">Prossimi passi</span>
-  <h2 class="serif">Pronti a partire.</h2>
-  <p>Dopo questo incontro ti invieremo la versione contrattuale formale con tutti i dettagli. Siamo disponibili per qualsiasi domanda o personalizzazione.</p>
+  <h2 style="font-family:var(--fd);font-size:clamp(36px,5vw,72px);font-weight:300;color:var(--bianco);letter-spacing:-1px;margin:12px 0 24px">Pronti a partire.</h2>
+  <p>Dopo questo incontro ti inviamo la versione contrattuale formale con tutti i dettagli. Siamo disponibili per qualsiasi domanda o personalizzazione.</p>
   <div class="cta-pills">
     <span class="cta-pill">✓ Garanzia contrattuale</span>
     <span class="cta-pill">✓ Esclusiva di zona</span>
     <span class="cta-pill">✓ Rimborso proporzionale</span>
     <span class="cta-pill">✓ Team dedicato</span>
+    <span class="cta-pill">✓ 17 campagne geolocalizzate</span>
   </div>
   <div class="cta-links">
     <a href="https://protocolloestetico.com" target="_blank">protocolloestetico.com</a>
@@ -660,15 +647,17 @@ p.body-text { font-size: 14px; line-height: 1.75; color: var(--grigio); margin-b
 </div>
 
 <script>
-const obs = new IntersectionObserver(ee => {
-  ee.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
-}, { threshold: 0.07 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-['.pillar','.gar-card','.team-card','.check-item'].forEach(sel => {
-  document.querySelectorAll(sel).forEach((el,i) => {
-    el.style.transitionDelay = (i * 0.06) + 's';
-  });
+const obs=new IntersectionObserver(ee=>{ee.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+['.pillar','.gar-card','.team-card','.check-item','.expo-card','.problem-item','.pro-item'].forEach(sel=>{
+  document.querySelectorAll(sel).forEach((el,i)=>{el.style.transitionDelay=(i*.06)+'s'});
 });
+// animate bars on scroll
+const bars=document.querySelectorAll('.roi-bar-fill');
+const barObs=new IntersectionObserver(ee=>{
+  ee.forEach(e=>{if(e.isIntersecting){const w=e.target.style.width;e.target.style.width='0';setTimeout(()=>{e.target.style.width=w},100)}})
+},{threshold:.5});
+bars.forEach(b=>barObs.observe(b));
 </script>
 </body>
 </html>
